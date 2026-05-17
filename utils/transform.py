@@ -16,8 +16,8 @@ def transform_data(df):
         df = df[df['Rating'] != 'Rating: ⭐ Invalid Rating / 5']
         
 
-        df['Price'] = df['Price'].str.replace('$', '', regex=False).str.replace(',', '', regex=False).astype(float)
-        df['Price'] = (df['Price'] * 16000).astype(int)
+        df['Price'] = df['Price'].str.replace('$', '', regex=False).str.replace(',', '', regex=False).astype('float64')
+        df['Price'] = (df['Price'] * 16000).astype('float64')
         
 
         df['Rating'] = df['Rating'].str.extract(r'(\d+\.\d+)', expand=False).astype(float)
