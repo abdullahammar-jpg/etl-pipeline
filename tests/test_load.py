@@ -11,8 +11,10 @@ from utils.load import load_data
 def test_load_data_success(mock_create_engine, mock_getenv, mock_service_account, mock_exists, mock_to_csv):
     df = pd.DataFrame({'Title': ['A'], 'Price': [100]})
     
+    # Mock OS path exists for google sheets config
     mock_exists.return_value = True
     
+    # Mock gspread
     mock_gc = MagicMock()
     mock_sh = MagicMock()
     mock_sh.url = "http://test.com"
@@ -48,13 +50,11 @@ def test_load_data_success(mock_create_engine, mock_getenv, mock_service_account
 def test_load_data_no_credentials(mock_getenv, mock_exists, mock_to_csv):
     df = pd.DataFrame({'Title': ['A'], 'Price': [100]})
     
-    # Simulate missing credentials
     mock_exists.return_value = False
     mock_getenv.return_value = None
     
     load_data(df)
     
-    # Still writes CSV
     mock_to_csv.assert_called_once_with('products.csv', index=False)
 
 def test_load_data_exception():
